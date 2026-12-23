@@ -1,7 +1,7 @@
 name: Format 1 repair validation
 on:
   pull_request:
-    types: [opened, synchronize]
+    types: [opened, synchronize, labeled]
     branches: [main]
 permissions:
   contents: write
