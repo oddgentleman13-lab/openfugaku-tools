@@ -1,5 +1,12 @@
 import { expect, test } from 'vite-plus/test';
-import { editAutoIso, JsonNumber, parseFormat1, stringifyFormat1, stockLumaOff, validateFormat1 } from './adapter';
+import {
+  editAutoIso,
+  JsonNumber,
+  parseFormat1,
+  stringifyFormat1,
+  stockLumaOff,
+  validateFormat1,
+} from './adapter';
 
 const recipe = `{
   "protected": false,
@@ -37,22 +44,47 @@ test('rejects duplicate JSON keys', () => {
 
 test('edits only the selected Auto ISO field and keeps overrides unchanged', () => {
   const value = parseFormat1(recipe);
-  if (value === null || typeof value !== 'object' || Array.isArray(value) || value instanceof JsonNumber) throw Error('fixture must be object');
+  if (
+    value === null ||
+    typeof value !== 'object' ||
+    Array.isArray(value) ||
+    value instanceof JsonNumber
+  )
+    throw Error('fixture must be object');
   const before = value.overrides;
   const edited = editAutoIso(value, 'base', '400');
-  if (edited === null || typeof edited !== 'object' || Array.isArray(edited) || edited instanceof JsonNumber) throw Error('edited recipe must be object');
+  if (
+    edited === null ||
+    typeof edited !== 'object' ||
+    Array.isArray(edited) ||
+    edited instanceof JsonNumber
+  )
+    throw Error('edited recipe must be object');
   expect(edited.overrides).toBe(before);
   const iso = edited.auto_iso1;
-  if (iso === null || typeof iso !== 'object' || Array.isArray(iso) || iso instanceof JsonNumber) throw Error('auto_iso1 must be object');
+  if (iso === null || typeof iso !== 'object' || Array.isArray(iso) || iso instanceof JsonNumber)
+    throw Error('auto_iso1 must be object');
   expect(iso.base).toEqual(new JsonNumber('400'));
   expect(edited.vendor_extension).toEqual(value.vendor_extension);
 });
 
 test('keeps every field other than auto_iso1 referentially identical after an edit', () => {
   const value = parseFormat1(recipe);
-  if (value === null || typeof value !== 'object' || Array.isArray(value) || value instanceof JsonNumber) throw Error('fixture must be object');
+  if (
+    value === null ||
+    typeof value !== 'object' ||
+    Array.isArray(value) ||
+    value instanceof JsonNumber
+  )
+    throw Error('fixture must be object');
   const edited = editAutoIso(value, 'base', '400');
-  if (edited === null || typeof edited !== 'object' || Array.isArray(edited) || edited instanceof JsonNumber) throw Error('edited recipe must be object');
+  if (
+    edited === null ||
+    typeof edited !== 'object' ||
+    Array.isArray(edited) ||
+    edited instanceof JsonNumber
+  )
+    throw Error('edited recipe must be object');
   for (const field of Object.keys(value)) {
     if (field !== 'auto_iso1') expect(edited[field]).toBe(value[field]);
   }
@@ -61,7 +93,13 @@ test('keeps every field other than auto_iso1 referentially identical after an ed
 
 test('rejects non-positive Auto ISO values', () => {
   const value = parseFormat1(recipe);
-  if (value === null || typeof value !== 'object' || Array.isArray(value) || value instanceof JsonNumber) throw Error('fixture must be object');
+  if (
+    value === null ||
+    typeof value !== 'object' ||
+    Array.isArray(value) ||
+    value instanceof JsonNumber
+  )
+    throw Error('fixture must be object');
   expect(() => editAutoIso(value, 'base', '0')).toThrow(/positive integer/);
 });
 
@@ -71,9 +109,11 @@ test('recognizes the evidenced stock choice entry shape', () => {
 });
 
 test('does not mistake the obsolete stock choice shape for a known value', () => {
-  const obsolete = parseFormat1(recipe.replace(
-    '"stock_choices": { "values": [{ "setting": "noise_reduction", "value": "luma_off" }] }',
-    '"stock_choices": { "values": [{ "noise_reduction": "luma_off" }] }',
-  ));
+  const obsolete = parseFormat1(
+    recipe.replace(
+      '"stock_choices": { "values": [{ "setting": "noise_reduction", "value": "luma_off" }] }',
+      '"stock_choices": { "values": [{ "noise_reduction": "luma_off" }] }',
+    ),
+  );
   expect(stockLumaOff(obsolete)).toBe(false);
 });

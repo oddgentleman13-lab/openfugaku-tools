@@ -78,7 +78,8 @@ const pages = {
   },
   '/format1/': {
     title: 'Format 1 Recipe Editor · Fujimod',
-    description: 'Edit local Fujimod Format 1 recipe files while preserving unknown fields and read-only overrides.',
+    description:
+      'Edit local Fujimod Format 1 recipe files while preserving unknown fields and read-only overrides.',
   },
 };
 

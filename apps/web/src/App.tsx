@@ -71,7 +71,8 @@ export default function App() {
   if (path === '/docs/design/app/' || path === '/docs/design/app') {
     return <Guarded page={() => <CompanionDesign />} />;
   }
-  if (path === '/format1/' || path === '/format1') return <Guarded page={() => <Format1Editor />} />;
+  if (path === '/format1/' || path === '/format1')
+    return <Guarded page={() => <Format1Editor />} />;
   const Page = isDevToolsPath(path)
     ? DevTools
     : path === '/bug/' || path === '/bug'
