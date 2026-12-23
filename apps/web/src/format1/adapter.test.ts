@@ -48,6 +48,17 @@ test('edits only the selected Auto ISO field and keeps overrides unchanged', () 
   expect(edited.vendor_extension).toEqual(value.vendor_extension);
 });
 
+test('keeps every field other than auto_iso1 referentially identical after an edit', () => {
+  const value = parseFormat1(recipe);
+  if (value === null || typeof value !== 'object' || Array.isArray(value) || value instanceof JsonNumber) throw Error('fixture must be object');
+  const edited = editAutoIso(value, 'base', '400');
+  if (edited === null || typeof edited !== 'object' || Array.isArray(edited) || edited instanceof JsonNumber) throw Error('edited recipe must be object');
+  for (const field of Object.keys(value)) {
+    if (field !== 'auto_iso1') expect(edited[field]).toBe(value[field]);
+  }
+  expect(edited.auto_iso1).not.toBe(value.auto_iso1);
+});
+
 test('rejects non-positive Auto ISO values', () => {
   const value = parseFormat1(recipe);
   if (value === null || typeof value !== 'object' || Array.isArray(value) || value instanceof JsonNumber) throw Error('fixture must be object');
