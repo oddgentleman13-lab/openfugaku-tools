@@ -1,5 +1,5 @@
 import { expect, test } from 'vite-plus/test';
-import { editAutoIso, JsonNumber, parseFormat1, stringifyFormat1, validateFormat1 } from './adapter';
+import { editAutoIso, JsonNumber, parseFormat1, stringifyFormat1, stockLumaOff, validateFormat1 } from './adapter';
 
 const recipe = `{
   "protected": false,
@@ -16,7 +16,7 @@ const recipe = `{
   "high_iso_nr": 0,
   "iso": 800,
   "auto_iso1": { "base": 200, "maximum": 6400, "min_shutter_denominator": 125 },
-  "stock_choices": { "values": [{ "noise_reduction": "luma_off" }] },
+  "stock_choices": { "values": [{ "setting": "noise_reduction", "value": "luma_off" }] },
   "overrides": { "xprocessor4": { "unknown": [1.00, 2e+2] } },
   "vendor_extension": { "retained": true }
 }`;
@@ -52,4 +52,17 @@ test('rejects non-positive Auto ISO values', () => {
   const value = parseFormat1(recipe);
   if (value === null || typeof value !== 'object' || Array.isArray(value) || value instanceof JsonNumber) throw Error('fixture must be object');
   expect(() => editAutoIso(value, 'base', '0')).toThrow(/positive integer/);
+});
+
+test('recognizes the evidenced stock choice entry shape', () => {
+  const value = parseFormat1(recipe);
+  expect(stockLumaOff(value)).toBe(true);
+});
+
+test('does not mistake the obsolete stock choice shape for a known value', () => {
+  const obsolete = parseFormat1(recipe.replace(
+    '"stock_choices": { "values": [{ "setting": "noise_reduction", "value": "luma_off" }] }',
+    '"stock_choices": { "values": [{ "noise_reduction": "luma_off" }] }',
+  ));
+  expect(stockLumaOff(obsolete)).toBe(false);
 });

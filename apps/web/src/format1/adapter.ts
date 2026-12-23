@@ -66,12 +66,13 @@ export function stringifyFormat1(v:JsonValue):string {
 export function editAutoIso(v:JsonValue,key:typeof AUTO_ISO_KEYS[number],raw:string):JsonValue {
   if(!isObject(v)||!isObject(v.auto_iso1))throw new Format1Error('auto_iso1 is unavailable');
   if(!/^[1-9]\d*$/.test(raw))throw new Format1Error('Value must be a positive integer');
-  const next={...v,auto_iso1:{...v.auto_iso1,[key]:new JsonNumber(raw)}};
-  if(next.overrides!==v.overrides)throw new Format1Error('Overrides must remain unchanged');
+  const next:JsonObject={...v,auto_iso1:{...v.auto_iso1,[key]:new JsonNumber(raw)}};
   return next;
 }
 export function stockLumaOff(v:JsonValue):boolean {
   if(!isObject(v)||!isObject(v.stock_choices))return false;
   const values=v.stock_choices.values;
-  return Array.isArray(values)&&values.some(x=>isObject(x)&&x.noise_reduction==='luma_off');
+  return Array.isArray(values)&&values.some(entry=>
+    isObject(entry)&&entry.setting==='noise_reduction'&&entry.value==='luma_off'
+  );
 }
