@@ -100,15 +100,12 @@ export async function prerender(output = 'dist') {
                       '/features/custom-settings-editor/': 'class="feature-page"',
                       '/features/playback/': 'class="feature-page playback-page"',
                     }[route];
-    const missing = [
-      !html.includes('class="site-header"') ? 'site header' : undefined,
-      !html.includes(expected) ? `expected content marker ${JSON.stringify(expected)}` : undefined,
-      !/<script[^>]+type="module"/.test(html) ? 'module hydration entry' : undefined,
-    ].filter((item): item is string => item !== undefined);
-    if (missing.length)
-      throw Error(
-        `Prerender ${route}: missing ${missing.join(', ')}. Rendered HTML begins: ${html.slice(0, 1200)}`,
-      );
+    if (
+      !html.includes('class="site-header"') ||
+      !html.includes(expected) ||
+      !/<script[^>]+type="module"/.test(html)
+    )
+      throw Error(`Prerender ${route}: missing content or hydration entry`);
     for (const [, asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
       try {
         const pathname = new URL(asset, 'https://prerender.invalid').pathname;
