@@ -33,7 +33,10 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add apps/web
             git commit -m "Fix Format 1 editor formatting"
-            git push origin "HEAD:refs/heads/${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+            branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+            git fetch origin "$branch"
+            git rebase "origin/$branch"
+            git push origin "HEAD:refs/heads/$branch"
           fi
       - name: Build production web app
         run: mise run web-build
