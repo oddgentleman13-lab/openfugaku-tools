@@ -137,69 +137,69 @@ export default function Format1Page() {
   return (
     <SiteFrame class="format1">
       <main class="format1-page">
-      <header>
-        <p>FUJIMOD / LOCAL RECIPE TOOLS</p>
-        <h1>Format 1 editor</h1>
-        <p>Local .JSN editing. Files remain in this browser.</p>
-      </header>
-      <label class="format1-file">
-        Open .JSN recipe
-        <input
-          type="file"
-          accept=".JSN,.jsn,application/json"
-          onChange={(e) => void load(e.currentTarget.files?.[0])}
-        />
-      </label>
-      <Show when={error()}>
-        <p class="format1-error" role="alert">
-          {error()}
-        </p>
-      </Show>
-      <Show when={doc()}>
-        <section>
-          <h2>{currentName()}</h2>
-          <p class="format1-muted">
-            Only the three evidenced Auto ISO values are editable. Unknown fields and overrides
-            remain untouched.
+        <header>
+          <p>FUJIMOD / LOCAL RECIPE TOOLS</p>
+          <h1>Format 1 editor</h1>
+          <p>Local .JSN editing. Files remain in this browser.</p>
+        </header>
+        <label class="format1-file">
+          Open .JSN recipe
+          <input
+            type="file"
+            accept=".JSN,.jsn,application/json"
+            onChange={(e) => void load(e.currentTarget.files?.[0])}
+          />
+        </label>
+        <Show when={error()}>
+          <p class="format1-error" role="alert">
+            {error()}
           </p>
-          <For each={AUTO_ISO_KEYS}>
-            {(key) => (
-              <label class="format1-field">
-                <span>
-                  {key === 'min_shutter_denominator' ? 'Minimum shutter speed (1/x s)' : key}
-                </span>
-                <input
-                  inputmode="numeric"
-                  value={value(key)}
-                  onInput={(e) => change(key, e.currentTarget.value)}
-                />
-              </label>
-            )}
-          </For>
-          <Show when={warning()}>
-            <p class="format1-warning">{warning()}</p>
-          </Show>
-          <Show when={overrides()?.xprocessor4 !== undefined}>
-            <p class="format1-muted">overrides.xprocessor4: read-only; preserved unchanged.</p>
-          </Show>
-          <Show when={stock()}>
+        </Show>
+        <Show when={doc()}>
+          <section>
+            <h2>{currentName()}</h2>
             <p class="format1-muted">
-              {stockLumaOff(doc()!)
-                ? 'Luma NR: Off.'
-                : 'Stock choices are read-only and retained unchanged.'}
+              Only the three evidenced Auto ISO values are editable. Unknown fields and overrides
+              remain untouched.
             </p>
-          </Show>
-          <button type="button" onClick={exportFile}>
-            Export edited .JSN
-          </button>
-          <Show when={exported()}>
-            <p>Export prepared. The source file was not overwritten.</p>
-          </Show>
-        </section>
-      </Show>
-      <footer>
-        Source file is never overwritten. No upload, camera connection or firmware operation.
-      </footer>
+            <For each={AUTO_ISO_KEYS}>
+              {(key) => (
+                <label class="format1-field">
+                  <span>
+                    {key === 'min_shutter_denominator' ? 'Minimum shutter speed (1/x s)' : key}
+                  </span>
+                  <input
+                    inputmode="numeric"
+                    value={value(key)}
+                    onInput={(e) => change(key, e.currentTarget.value)}
+                  />
+                </label>
+              )}
+            </For>
+            <Show when={warning()}>
+              <p class="format1-warning">{warning()}</p>
+            </Show>
+            <Show when={overrides()?.xprocessor4 !== undefined}>
+              <p class="format1-muted">overrides.xprocessor4: read-only; preserved unchanged.</p>
+            </Show>
+            <Show when={stock()}>
+              <p class="format1-muted">
+                {stockLumaOff(doc()!)
+                  ? 'Luma NR: Off.'
+                  : 'Stock choices are read-only and retained unchanged.'}
+              </p>
+            </Show>
+            <button type="button" onClick={exportFile}>
+              Export edited .JSN
+            </button>
+            <Show when={exported()}>
+              <p>Export prepared. The source file was not overwritten.</p>
+            </Show>
+          </section>
+        </Show>
+        <footer>
+          Source file is never overwritten. No upload, camera connection or firmware operation.
+        </footer>
       </main>
     </SiteFrame>
   );
