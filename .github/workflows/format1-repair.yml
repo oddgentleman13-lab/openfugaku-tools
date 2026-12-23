@@ -20,6 +20,8 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           javascript: 'true'
+      - name: Build the JavaScript bindings required by the web config
+        run: pnpm --filter fujimod run build
       - name: Apply repository formatter
         run: mise run web-format
       - name: Verify formatting
