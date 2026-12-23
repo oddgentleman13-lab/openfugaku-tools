@@ -66,7 +66,16 @@ export function stringifyFormat1(v:JsonValue):string {
 export function editAutoIso(v:JsonValue,key:typeof AUTO_ISO_KEYS[number],raw:string):JsonValue {
   if(!isObject(v)||!isObject(v.auto_iso1))throw new Format1Error('auto_iso1 is unavailable');
   if(!/^[1-9]\d*$/.test(raw))throw new Format1Error('Value must be a positive integer');
-  const next:JsonObject={...v,auto_iso1:{...v.auto_iso1,[key]:new JsonNumber(raw)}};
+  const autoIso = v.auto_iso1;
+  const next: JsonObject = { ...v, auto_iso1: { ...autoIso, [key]: new JsonNumber(raw) } };
+  for (const field of Object.keys(v)) {
+    if (field !== 'auto_iso1' && next[field] !== v[field]) {
+      throw new Format1Error('Editing Auto ISO changed unrelated field: ' + field);
+    }
+  }
+  if (next.auto_iso1 === autoIso) {
+    throw new Format1Error('Editing Auto ISO did not replace auto_iso1');
+  }
   return next;
 }
 export function stockLumaOff(v:JsonValue):boolean {
