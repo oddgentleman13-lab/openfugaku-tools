@@ -1,0 +1,34 @@
+name: Format 1 repair validation
+on:
+  push:
+    branches: [fix/format1-ci-repair]
+permissions:
+  contents: write
+jobs:
+  format-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: true
+          submodules: recursive
+          lfs: true
+      - uses: ./.github/actions/setup
+        with:
+          javascript: 'true'
+      - name: Apply repository formatter
+        run: mise run web-format
+      - name: Verify formatting
+        run: mise run javascript-format-check
+      - name: Commit formatting changes
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add apps/web
+            git commit -m "Fix Format 1 editor formatting"
+            git push
+          fi
+      - name: Build production web app
+        run: mise run web-build
