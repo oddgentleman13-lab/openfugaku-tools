@@ -31,6 +31,7 @@ const CompanionDesign = lazy(() => import('./docs/design/app/Page'));
 const KitGallery = lazy(() => import('./docs/design/kit/Page'));
 const CustomSettingsEditorFeature = lazy(() => import('./features/custom-settings-editor/Page'));
 const PlaybackFeature = lazy(() => import('./features/playback/Page'));
+const Format1Editor = lazy(() => import('./format1/Page'));
 const QrSharing = lazy(() => import('./text/QrSharing'));
 const textRoutes = {
   '/safety': lazy(() => import('./text/Safety')),
@@ -70,6 +71,7 @@ export default function App() {
   if (path === '/docs/design/app/' || path === '/docs/design/app') {
     return <Guarded page={() => <CompanionDesign />} />;
   }
+  if (path === '/format1/' || path === '/format1') return <Guarded page={() => <Format1Editor />} />;
   const Page = isDevToolsPath(path)
     ? DevTools
     : path === '/bug/' || path === '/bug'

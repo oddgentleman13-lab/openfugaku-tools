@@ -76,6 +76,10 @@ const pages = {
     title: 'Camera sign-in · Fujimod',
     description: 'Approve a Fujimod camera connection with the code shown on the camera.',
   },
+  '/format1/': {
+    title: 'Format 1 Recipe Editor · Fujimod',
+    description: 'Edit local Fujimod Format 1 recipe files while preserving unknown fields and read-only overrides.',
+  },
 };
 
 export function pageMetadata(path: string) {
