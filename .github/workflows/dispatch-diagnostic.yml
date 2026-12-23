@@ -1,0 +1,22 @@
+name: Dispatch Diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    name: Confirm manual dispatch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report dispatch context
+        run: |
+          echo "Manual workflow dispatch received."
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch/ref: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Run ID: $GITHUB_RUN_ID"
+          echo "Actor: $GITHUB_ACTOR"
