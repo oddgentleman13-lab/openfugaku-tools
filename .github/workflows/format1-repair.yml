@@ -1,7 +1,8 @@
 name: Format 1 repair validation
 on:
-  push:
-    branches: [fix/format1-ci-repair]
+  pull_request:
+    types: [opened, synchronize]
+    branches: [main]
 permissions:
   contents: write
 jobs:
