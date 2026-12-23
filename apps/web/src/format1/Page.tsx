@@ -10,6 +10,7 @@ import {
   type JsonValue,
   type JsonObject,
 } from './adapter';
+import { SiteFrame } from '../ui/SiteFrame';
 import './page.css';
 type AutoIsoKey = (typeof AUTO_ISO_KEYS)[number];
 type AutoIsoDrafts = Record<AutoIsoKey, string>;
@@ -134,7 +135,8 @@ export default function Format1Page() {
   const overrides = () => object(object(doc())?.overrides);
   const stock = () => object(object(doc())?.stock_choices);
   return (
-    <main class="format1-page">
+    <SiteFrame class="format1">
+      <main class="format1-page">
       <header>
         <p>FUJIMOD / LOCAL RECIPE TOOLS</p>
         <h1>Format 1 editor</h1>
@@ -198,6 +200,7 @@ export default function Format1Page() {
       <footer>
         Source file is never overwritten. No upload, camera connection or firmware operation.
       </footer>
-    </main>
+      </main>
+    </SiteFrame>
   );
 }
