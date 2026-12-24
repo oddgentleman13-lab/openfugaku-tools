@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
@@ -8,7 +9,7 @@ const web = fileURLToPath(new URL('../../', import.meta.url));
 const preview = spawn(
   process.execPath,
   [
-    fileURLToPath(new URL('node_modules/vite-plus/bin/vp', web)),
+    resolve(web, 'node_modules/vite-plus/bin/vp'),
     'preview',
     '--host',
     '127.0.0.1',
