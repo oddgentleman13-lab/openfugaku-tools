@@ -137,6 +137,9 @@ try {
     await page
       .getByRole('heading', { name: 'Format One Browser Fixture', exact: true })
       .waitFor();
+    await page.waitForFunction(
+      () => document.querySelector<HTMLInputElement>('.format1-field input')?.value === '200',
+    );
     const untouchedDownload = page.waitForEvent('download');
     await exportButton.click();
     const untouched = await untouchedDownload;
