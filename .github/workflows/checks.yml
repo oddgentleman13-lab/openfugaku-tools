@@ -414,6 +414,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: mise run web-build
       - if: ${{ !cancelled() }}
+        run: pnpm --filter fujimod-web exec -- playwright install --with-deps chromium
+      - if: ${{ !cancelled() }}
+        run: pnpm --filter fujimod-web run test:format1:browser
+      - if: ${{ !cancelled() }}
         run: pnpm --filter fujimod-usb-sharing run check
 
   required:
