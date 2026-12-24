@@ -127,7 +127,7 @@ try {
     assert.match(output, /"min_shutter_denominator": 125/);
     assert.match(output, /"highlight": -2\.0/);
     assert.match(output, /"shadow": 1e0/);
-    assert.match(output, /"unknown": \[1\.00, 2e\+2\]/);
+    assert.match(output, /"xprocessor4": \{"unknown": \[1\.00, 2e\+2\]\}/);
     assert.match(output, /"vendor_extension": \{"retained": true, "nested": \["untouched", 3e0\]\}/);
 
     await file.setInputFiles({
